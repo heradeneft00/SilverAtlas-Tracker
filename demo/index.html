@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SilverAtlas Tracker · Проверка трекера</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 42 42" width="38" height="38" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="12" stroke-dasharray="1 3"/>
+      <path d="M29 5 24 24 13 37 18 18Z" fill="#16292c"/><path d="M29 5 24 24 18 18Z" fill="currentColor"/>
+    </svg>
+    <h1>SilverAtlas <span>Tracker</span></h1>
+    <span class="version">v1.0.0</span>
+  </header>
+  <main>
+    <section>
+      <div class="top"><strong id="mapTitle">Тестовый район</strong><span id="state" role="status">Готов к запуску</span></div>
+      <div id="map">
+        <canvas id="terrain" width="640" height="480" aria-label="Эталонная карта"></canvas>
+        <div id="player" hidden></div>
+      </div>
+      <div class="metrics">
+        <div>X <output id="px">—</output></div><div>Y <output id="py">—</output></div>
+        <div>Поворот <output id="angle">—</output></div><div>Сходство <output id="score">—</output></div>
+      </div>
+    </section>
+    <aside>
+      <label for="source">Источник</label>
+      <select id="source"><option value="demo">Демо без игры</option><option value="game">Окно игры</option></select>
+      <div id="game" hidden>
+        <label for="file">Эталонная карта</label>
+        <input id="file" type="file" accept="image/png,image/webp,image/jpeg">
+        <label for="orientation">Ориентация</label>
+        <select id="orientation"><option value="compass">Компас Silver Palace</option><option value="north">Север сверху</option></select>
+        <label for="span">Диаметр на карте, px</label>
+        <input type="number" id="span" min="1" step="any" value="86">
+        <p>Для полной карты SilverAtlas 3072 × 3072 оставь 86. Для другой карты укажи, какой отрезок на ней виден по диаметру мини-карты.</p>
+      </div>
+      <div class="actions"><button id="start">Запустить демо</button><button id="stop" disabled>Стоп</button></div>
+      <p id="error" role="alert"></p>
+      <div class="view">
+        <div id="preview"></div>
+        <div><strong>Мини-карта</strong><p id="hint">Трекер получает только изображение. Маршрут ему неизвестен.</p></div>
+      </div>
+      <div id="roi" hidden>
+        <label for="left">Слева, %</label><input id="left" type="number" step=".01" min="0" max="99">
+        <label for="top">Сверху, %</label><input id="top" type="number" step=".01" min="0" max="99">
+        <label for="size">Сторона квадрата, % ширины</label><input id="size" type="number" step=".01" min=".1" max="100">
+        <button id="apply">Применить рамку</button>
+      </div>
+      <p id="note">Здесь используется сгенерированная карта. Для проверки на игре выбери «Окно игры».</p>
+    </aside>
+  </main>
+  <footer>Обработка в браузере · Кадры остаются на устройстве</footer>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

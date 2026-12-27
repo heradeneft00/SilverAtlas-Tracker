@@ -1,0 +1,35 @@
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#0b141a;color:#ecf0ed;--gold:#e4c48a;--mint:#89dcca;--edge:#2e414a}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:0 4vw}
+header,.top,.actions,.view,.metrics{display:flex;align-items:center;gap:12px}
+header{margin:28px 0;color:var(--gold)}
+h1{font:500 27px Georgia,serif;margin:0;color:#f9f4e8}
+h1 span{color:var(--gold)}
+.version{margin-left:auto;color:#93acb6;font:14px monospace}
+main{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:22px;align-items:start}
+section,aside{background:#121f27;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+aside,.top,.metrics{padding:18px}
+.top,.metrics{justify-content:space-between}
+#map{position:relative;background:#091116;overflow:hidden}
+#terrain{display:block;width:100%;height:auto}
+#player{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border:3px solid white;border-radius:50%;background:#c54a33;box-shadow:0 0 0 9px #fcbd6740,0 1px 5px #000b}
+#state{font-size:13px;color:var(--mint)}
+.metrics{font-size:13px;color:#a6bbc5}
+output{display:block;font:19px/1.7 monospace;color:#f6eee0}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+aside>label:first-child{margin-top:0}
+button,select,input{font:inherit;border:1px solid #40525a;background:#0e1920;border-radius:8px;color:inherit;width:100%;padding:10px;min-width:0}
+button,select{cursor:pointer}
+button{color:var(--mint);font-weight:600}
+#start{background:var(--mint);color:#082426;border-color:transparent;flex:2}
+#stop{flex:1}
+button:disabled,select:disabled,input:disabled{opacity:.5;cursor:default}
+button:hover:enabled{filter:brightness(1.13)}
+.actions,#apply{margin-top:16px}
+.view{border-block:1px solid var(--edge);padding:16px 0;margin-top:18px}
+#preview{width:120px;height:120px;flex:none;background:radial-gradient(circle,#304b52 0 2%,transparent 3% 60%,#374e59 61% 62%,transparent 63%),#0a141a;border-radius:10px;overflow:hidden}
+p,footer{font-size:13px;color:#afc3cb;margin:10px 0 0}
+#error{color:#ffb1a3;overflow-wrap:anywhere}
+#error:empty{display:none}
+footer{margin:20px auto 36px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:14px}header{margin:15px 0}h1{font-size:23px}.metrics,.top{padding:12px;gap:6px;flex-wrap:wrap}output{font-size:16px}}

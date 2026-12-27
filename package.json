@@ -1,0 +1,22 @@
+{
+  "name": "silveratlas-tracker",
+  "version": "1.0.0",
+  "description": "Browser minimap localization and collection events for Silver Palace maps",
+  "type": "module",
+  "main": "./silver-tracker.js",
+  "types": "./silver-tracker.d.ts",
+  "files": [
+    "silver-tracker.js",
+    "silver-tracker.d.ts",
+    "README.md",
+    "README.en.md",
+    "demo",
+    "tests",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "author": "heradeneft00",
+  "license": "MIT"
+}
